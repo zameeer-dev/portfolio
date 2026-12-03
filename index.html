@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zameer Malek – Portfolio</title>
+<meta name="description" content="Portfolio of Zameer Malek, a student developer working with Python, C, Linux and Azure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b50ff'/%3E%3Cpath d='M16 6l10 5-10 5-10-5z' fill='%23fff'/%3E%3Cpath d='M6 16l10 5 10-5M6 21l10 5 10-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eef4; --surface:#f6f8fb; --ink:#0b1f3a; --muted:#4a5d78; --line:#c5d0de;
+  --accent:#2b50ff; --on-accent:#fff; --wash:#dde6f2;
+  --s1:#2b50ff; --t1:#fff; --s2:#8fb4ff; --t2:#0b1f3a; --s3:#0b1f3a; --t3:#fff; --s4:#c3d1e6; --t4:#0b1f3a;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a1424; --surface:#101c31; --ink:#e8eef8; --muted:#9bb0cc; --line:#233553;
+    --accent:#7d98ff; --on-accent:#0a1424; --wash:#13223b;
+    --s1:#6f8cff; --t1:#0a1424; --s2:#3a5fb0; --t2:#fff; --s3:#d6e2f5; --t3:#0a1424; --s4:#27406b; --t4:#e8eef8;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+
+/* nav */
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:26px;font-family:var(--display);font-weight:500;font-size:.98rem}
+nav a{text-decoration:none;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:36px 24px 96px}
+.hero h1{font-weight:800;font-size:clamp(3.4rem,11vw,8.6rem);line-height:.9;letter-spacing:-.045em}
+.hero p{font-size:1.3rem;max-width:30ch;color:var(--muted);margin:28px 0 34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--display);font-weight:700;font-size:1rem;text-decoration:none;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.alt:hover{background:var(--ink);color:var(--bg)}
+.stack{width:100%;max-width:380px;justify-self:center;overflow:visible}
+.stack text{font-family:var(--display);font-weight:800;font-size:20px;fill:var(--t);text-anchor:middle}
+.top{fill:var(--c)}
+.sd{fill:var(--c);filter:brightness(.78)}
+.sd2{fill:var(--c);filter:brightness(.6)}
+.slab{animation:drop .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d);transition:transform .25s}
+.slab:hover{transform:translateY(-8px)}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:40px}
+
+/* about */
+.about{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.photo{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:var(--surface)}
+.photo img{position:absolute;top:0;left:-10%;width:120%;height:120%;object-fit:cover;object-position:50% 0}
+.about p{max-width:56ch}
+.about p+p{margin-top:1em;color:var(--muted)}
+
+/* projects */
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1.3fr auto;gap:28px;align-items:baseline;padding:30px 12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.row h3{font-size:1.7rem;font-weight:700;transition:transform .25s}
+.row p{color:var(--muted);font-size:1.05rem;line-height:1.55}
+.row span{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--accent)}
+.row:hover{background:var(--wash)}
+.row:hover h3{transform:translateX(10px)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;list-style:none}
+.skills li{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.chip{flex:none;width:44px;height:26px;margin-top:6px;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.skills h3{font-size:1.25rem;font-weight:700;margin-bottom:2px}
+.skills p{color:var(--muted);font-size:1rem;line-height:1.5}
+.also{margin-top:26px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+.contact p{color:var(--muted);max-width:30ch}
+.contact-list{list-style:none;border-top:2px solid var(--ink)}
+.contact-list a{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline;padding:18px 12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.contact-list b{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--muted)}
+.contact-list span{font-family:var(--display);font-weight:700;font-size:1.1rem;word-break:break-word}
+.contact-list a:hover{background:var(--wash)}
+.contact-list a:hover span{color:var(--accent)}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-bottom:64px}
+  .stack{max-width:280px;justify-self:start}
+  .about{grid-template-columns:1fr;gap:32px}
+  .photo{max-width:300px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .skills{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;gap:28px}
+  .contact-list a{grid-template-columns:90px 1fr}
+  nav{gap:16px;font-size:.9rem}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .slab{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Zameer Malek</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Zameer<br>Malek</h1>
+      <p>Student developer learning Azure and building with Python, C and Linux.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">View projects</a>
+        <a class="btn alt" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- The stack: each layer is one of the technologies on this page -->
+    <svg class="stack" viewBox="0 0 300 430" role="img" aria-label="A stack of four layers labelled Azure, Python, Linux and C">
+      <g transform="translate(10 270)" style="--c:var(--s4);--t:var(--t4)"><g class="slab" style="--d:.1s">
+        <polygon class="sd" points="0,70 140,140 140,152 0,82"/><polygon class="sd2" points="140,140 280,70 280,82 140,152"/>
+        <polygon class="top" points="140,0 280,70 140,140 0,70"/><text transform="translate(133 74) matrix(1 .5 -1 .5 0 0)">C</text></g></g>
+      <g transform="translate(10 180)" style="--c:var(--s3);--t:var(--t3)"><g class="slab" style="--d:.28s">
+        <polygon class="sd" points="0,70 140,140 140,152 0,82"/><polygon class="sd2" points="140,140 280,70 280,82 140,152"/>
+        <polygon class="top" points="140,0 280,70 140,140 0,70"/><text transform="translate(133 74) matrix(1 .5 -1 .5 0 0)">Linux</text></g></g>
+      <g transform="translate(10 90)" style="--c:var(--s2);--t:var(--t2)"><g class="slab" style="--d:.46s">
+        <polygon class="sd" points="0,70 140,140 140,152 0,82"/><polygon class="sd2" points="140,140 280,70 280,82 140,152"/>
+        <polygon class="top" points="140,0 280,70 140,140 0,70"/><text transform="translate(133 74) matrix(1 .5 -1 .5 0 0)">Python</text></g></g>
+      <g transform="translate(10 0)" style="--c:var(--s1);--t:var(--t1)"><g class="slab" style="--d:.64s">
+        <polygon class="sd" points="0,70 140,140 140,152 0,82"/><polygon class="sd2" points="140,140 280,70 280,82 140,152"/>
+        <polygon class="top" points="140,0 280,70 140,140 0,70"/><text transform="translate(133 74) matrix(1 .5 -1 .5 0 0)">Azure</text></g></g>
+    </svg>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="photo"><img src="photo.png" alt="Portrait of Zameer Malek" width="1024" height="1024"></div>
+      <div>
+        <h2>About</h2>
+        <!-- EDIT: replace with your own words -->
+        <p>I’m Zameer, a student and GDG member learning Azure cloud services and building small tools in Python and C.</p>
+        <p>I like understanding how a system works before building on top of it, and I’m looking for projects and roles where I can keep learning by shipping real work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="rows">
+        <!-- EDIT: replace each row with a real project. Change the href to the repo or live link. -->
+        <a class="row" href="https://github.com/zameer00-dev">
+          <h3>Project name</h3>
+          <p>One sentence on what it does and who it is for.</p>
+          <span>Python, Linux</span>
+        </a>
+        <a class="row" href="https://github.com/zameer00-dev">
+          <h3>Project name</h3>
+          <p>One sentence on what it does and who it is for.</p>
+          <span>Azure</span>
+        </a>
+        <a class="row" href="https://github.com/zameer00-dev">
+          <h3>Project name</h3>
+          <p>One sentence on what it does and who it is for.</p>
+          <span>C</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li style="--c:var(--s1)"><span class="chip"></span><div><h3>Azure</h3><p>Currently learning Azure cloud services.</p></div></li>
+        <li style="--c:var(--s2)"><span class="chip"></span><div><h3>Python</h3><p>Scripting, automation and small applications.</p></div></li>
+        <li style="--c:var(--s3)"><span class="chip"></span><div><h3>Linux</h3><p>Daily-driver operating system and server environment.</p></div></li>
+        <li style="--c:var(--s4)"><span class="chip"></span><div><h3>C</h3><p>Systems programming and how software works underneath.</p></div></li>
+      </ul>
+      <p class="also">Also working with HTML, CSS, Git, GitHub and VS Code.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Email is the quickest way to reach me. I’m happy to talk about projects, cloud and Linux.</p>
+        <ul class="contact-list">
+          <li><a href="mailto:zameer00.dev@gmail.com"><b>Email</b><span>zameer00.dev@gmail.com</span></a></li>
+          <li><a href="https://github.com/zameer00-dev"><b>GitHub</b><span>zameer00-dev</span></a></li>
+          <li><a href="https://www.linkedin.com/in/zameer-malek"><b>LinkedIn</b><span>zameer-malek</span></a></li>
+          <li><a href="https://zameeer-dev.github.io/zameer00-dev.github.io/"><b>vCard</b><span>Scan or save my contact card</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Zameer Malek</div>
+</footer>
+
+</body>
+</html>
