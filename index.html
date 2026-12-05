@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zameer Malek – Portfolio</title>
 <meta name="description" content="Portfolio of Zameer Malek, a student developer working with Python, C, Linux and Azure.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b50ff'/%3E%3Cpath d='M16 6l10 5-10 5-10-5z' fill='%23fff'/%3E%3Cpath d='M6 16l10 5 10-5M6 21l10 5 10-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d2ef0'/%3E%3Cpath d='M16 6l10 5-10 5-10-5z' fill='%23fff'/%3E%3Cpath d='M6 16l10 5 10-5M6 21l10 5 10-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e9eef4; --surface:#f6f8fb; --ink:#0b1f3a; --muted:#4a5d78; --line:#c5d0de;
-  --accent:#2b50ff; --on-accent:#fff; --wash:#dde6f2;
-  --s1:#2b50ff; --t1:#fff; --s2:#8fb4ff; --t2:#0b1f3a; --s3:#0b1f3a; --t3:#fff; --s4:#c3d1e6; --t4:#0b1f3a;
+  --bg:#eeeafa; --surface:#f7f5fd; --ink:#1c1233; --muted:#5a4f7a; --line:#d2c9ea;
+  --accent:#6d2ef0; --on-accent:#fff; --wash:#e2dcf6;
+  --b1:#6d2ef0; --b2:#b9a2ff; --b3:#dcd3f5;
+  --s1:#6d2ef0; --t1:#fff; --s2:#b9a2ff; --t2:#1c1233; --s3:#1c1233; --t3:#fff; --s4:#dcd3f5; --t4:#1c1233;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#0a1424; --surface:#101c31; --ink:#e8eef8; --muted:#9bb0cc; --line:#233553;
-    --accent:#7d98ff; --on-accent:#0a1424; --wash:#13223b;
-    --s1:#6f8cff; --t1:#0a1424; --s2:#3a5fb0; --t2:#fff; --s3:#d6e2f5; --t3:#0a1424; --s4:#27406b; --t4:#e8eef8;
+    --bg:#0f0a1f; --surface:#170f2e; --ink:#efeaff; --muted:#a99fd0; --line:#2c2150;
+    --accent:#a98bff; --on-accent:#0f0a1f; --wash:#1b1238;
+    --b1:#a98bff; --b2:#5a3bb8; --b3:#3a2a73;
+    --s1:#a98bff; --t1:#0f0a1f; --s2:#5a3bb8; --t2:#fff; --s3:#e4dcff; --t3:#0f0a1f; --s4:#3a2a73; --t4:#efeaff;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,6 +33,17 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+
+/* dynamic background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);background:var(--c);opacity:var(--o);will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;--c:var(--b1);--o:.22;animation:f1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:18vh;--c:var(--b2);--o:.55;animation:f2 32s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:36vmax;height:36vmax;left:28vw;bottom:-18vmax;--c:var(--b3);--o:.8;animation:f3 38s ease-in-out infinite alternate}
+.bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--muted) 1px,transparent 1.6px);background-size:28px 28px;opacity:.55;-webkit-mask-image:radial-gradient(circle 240px at var(--mx,75vw) var(--my,26vh),#000,transparent);mask-image:radial-gradient(circle 240px at var(--mx,75vw) var(--my,26vh),#000,transparent)}
+@keyframes f1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes f2{to{transform:translate(-16vmax,10vmax) scale(.9)}}
+@keyframes f3{to{transform:translate(-14vmax,-12vmax) scale(1.2)}}
 
 /* nav */
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
@@ -89,7 +102,7 @@ section h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:40px}
 .contact{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
 .contact p{color:var(--muted);max-width:30ch}
 .contact-list{list-style:none;border-top:2px solid var(--ink)}
-.contact-list a{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline;padding:18px 12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.contact-list a{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline;padding:15px 12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
 .contact-list b{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--muted)}
 .contact-list span{font-family:var(--display);font-weight:700;font-size:1.1rem;word-break:break-word}
 .contact-list a:hover{background:var(--wash)}
@@ -111,11 +124,13 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .slab{animation:none}
+  .bg i{animation:none}
   *{transition:none!important}
 }
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
   <div class="wrap">
@@ -174,17 +189,17 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       <h2>Projects</h2>
       <div class="rows">
         <!-- EDIT: replace each row with a real project. Change the href to the repo or live link. -->
-        <a class="row" href="https://github.com/zameer00-dev">
+        <a class="row" href="https://github.com/zameeer-dev">
           <h3>Project name</h3>
           <p>One sentence on what it does and who it is for.</p>
           <span>Python, Linux</span>
         </a>
-        <a class="row" href="https://github.com/zameer00-dev">
+        <a class="row" href="https://github.com/zameeer-dev">
           <h3>Project name</h3>
           <p>One sentence on what it does and who it is for.</p>
           <span>Azure</span>
         </a>
-        <a class="row" href="https://github.com/zameer00-dev">
+        <a class="row" href="https://github.com/zameeer-dev">
           <h3>Project name</h3>
           <p>One sentence on what it does and who it is for.</p>
           <span>C</span>
@@ -213,8 +228,11 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
         <p>Email is the quickest way to reach me. I’m happy to talk about projects, cloud and Linux.</p>
         <ul class="contact-list">
           <li><a href="mailto:zameer00.dev@gmail.com"><b>Email</b><span>zameer00.dev@gmail.com</span></a></li>
-          <li><a href="https://github.com/zameer00-dev"><b>GitHub</b><span>zameer00-dev</span></a></li>
+          <li><a href="https://wa.me/919974235403"><b>WhatsApp</b><span>Message me directly</span></a></li>
+          <li><a href="https://github.com/zameeer-dev"><b>GitHub</b><span>zameeer-dev</span></a></li>
           <li><a href="https://www.linkedin.com/in/zameer-malek"><b>LinkedIn</b><span>zameer-malek</span></a></li>
+          <li><a href="https://www.instagram.com/zameer.malek/"><b>Instagram</b><span>zameer.malek</span></a></li>
+          <li><a href="https://x.com/ZameerMalek"><b>X</b><span>ZameerMalek</span></a></li>
           <li><a href="https://zameeer-dev.github.io/zameer00-dev.github.io/"><b>vCard</b><span>Scan or save my contact card</span></a></li>
         </ul>
       </div>
@@ -226,5 +244,9 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap">© 2026 Zameer Malek</div>
 </footer>
 
+<script>
+(function(){var r=document.documentElement,t=false,x=0,y=0;
+addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!t){t=true;requestAnimationFrame(function(){r.style.setProperty('--mx',x+'px');r.style.setProperty('--my',y+'px');t=false;});}},{passive:true});})();
+</script>
 </body>
 </html>
