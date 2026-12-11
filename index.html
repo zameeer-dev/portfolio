@@ -13,7 +13,7 @@
 :root{
   --bg:#eeeafa; --surface:#f7f5fd; --ink:#1c1233; --muted:#5a4f7a; --line:#d2c9ea;
   --accent:#6d2ef0; --on-accent:#fff; --wash:#e2dcf6;
-  --b1:#6d2ef0; --b2:#b9a2ff; --b3:#dcd3f5;
+  --b1:#6d2ef0; --b2:#b9a2ff; --b3:#dcd3f5; --navbg:rgba(238,234,250,.72);
   --s1:#6d2ef0; --t1:#fff; --s2:#b9a2ff; --t2:#1c1233; --s3:#1c1233; --t3:#fff; --s4:#dcd3f5; --t4:#1c1233;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -22,7 +22,7 @@
   :root{
     --bg:#0f0a1f; --surface:#170f2e; --ink:#efeaff; --muted:#a99fd0; --line:#2c2150;
     --accent:#a98bff; --on-accent:#0f0a1f; --wash:#1b1238;
-    --b1:#a98bff; --b2:#5a3bb8; --b3:#3a2a73;
+    --b1:#a98bff; --b2:#5a3bb8; --b3:#3a2a73; --navbg:rgba(15,10,31,.72);
     --s1:#a98bff; --t1:#0f0a1f; --s2:#5a3bb8; --t2:#fff; --s3:#e4dcff; --t3:#0f0a1f; --s4:#3a2a73; --t4:#efeaff;
   }
 }
@@ -46,7 +46,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
 @keyframes f3{to{transform:translate(-14vmax,-12vmax) scale(1.2)}}
 
 /* nav */
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:26px;padding-bottom:26px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+header{position:sticky;top:0;z-index:5;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+::selection{background:var(--accent);color:var(--on-accent)}
 .brand{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
 nav{display:flex;gap:26px;font-family:var(--display);font-weight:500;font-size:.98rem}
 nav a{text-decoration:none;color:var(--muted);transition:color .15s}
@@ -61,7 +63,7 @@ nav a:hover{color:var(--ink)}
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.alt:hover{background:var(--ink);color:var(--bg)}
-.stack{width:100%;max-width:380px;justify-self:center;overflow:visible}
+.stack{width:100%;max-width:380px;justify-self:center;overflow:visible;filter:drop-shadow(0 30px 40px rgba(109,46,240,.28))}
 .stack text{font-family:var(--display);font-weight:800;font-size:20px;fill:var(--t);text-anchor:middle}
 .top{fill:var(--c)}
 .sd{fill:var(--c);filter:brightness(.78)}
@@ -73,9 +75,12 @@ nav a:hover{color:var(--ink)}
 /* sections */
 section{padding:84px 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:40px}
+section h2::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--accent);margin-bottom:18px}
 
 /* about */
 .about{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.pwrap{position:relative}
+.pwrap::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);border:2px solid var(--accent);border-radius:14px}
 .photo{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;background:var(--surface)}
 .photo img{position:absolute;top:0;left:-10%;width:120%;height:120%;object-fit:cover;object-position:50% 0}
 .about p{max-width:56ch}
@@ -86,14 +91,27 @@ section h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:40px}
 .row{display:grid;grid-template-columns:1fr 1.3fr auto;gap:28px;align-items:baseline;padding:30px 12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
 .row h3{font-size:1.7rem;font-weight:700;transition:transform .25s}
 .row p{color:var(--muted);font-size:1.05rem;line-height:1.55}
-.row span{font-family:var(--display);font-weight:500;font-size:.95rem;color:var(--accent)}
+.row{animation:rise .5s backwards;animation-delay:calc(var(--n,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.meta{text-align:right;font-family:var(--display);font-size:.92rem;line-height:1.5}
+.meta b{display:block;font-weight:700}
+.meta small{color:var(--muted);font-size:.85rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.stat{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.stat b{display:block;font-family:var(--display);font-size:2.3rem;font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.95rem}
+.status{padding:30px 12px;color:var(--muted)}
+.status a,.more a{color:var(--accent)}
+.more{margin-top:22px;font-family:var(--display);font-weight:500}
 .row:hover{background:var(--wash)}
 .row:hover h3{transform:translateX(10px)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;list-style:none}
-.skills li{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
-.chip{flex:none;width:44px;height:26px;margin-top:6px;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px;list-style:none}
+.skills li{display:flex;gap:20px;align-items:center;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:transform .25s,border-color .25s}
+.skills li:hover{transform:translateY(-4px);border-color:var(--accent)}
+.chip{flex:none;width:52px;height:30px;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .skills h3{font-size:1.25rem;font-weight:700;margin-bottom:2px}
 .skills p{color:var(--muted);font-size:1rem;line-height:1.5}
 .also{margin-top:26px;color:var(--muted)}
@@ -107,13 +125,20 @@ section h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;margin-bottom:40px}
 .contact-list span{font-family:var(--display);font-weight:700;font-size:1.1rem;word-break:break-word}
 .contact-list a:hover{background:var(--wash)}
 .contact-list a:hover span{color:var(--accent)}
+button.btn{font-family:var(--display);font-weight:700;background:none;color:var(--ink);cursor:pointer}
+.foot{display:flex;justify-content:space-between;gap:16px}
+.foot a{text-decoration:none;color:var(--muted)}
+.foot a:hover{color:var(--ink)}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;padding-bottom:64px}
   .stack{max-width:280px;justify-self:start}
   .about{grid-template-columns:1fr;gap:32px}
-  .photo{max-width:300px}
+  .pwrap{max-width:290px}
+  .meta{text-align:left}
+  .stat{padding:14px}
+  .stat b{font-size:1.6rem}
   .row{grid-template-columns:1fr;gap:6px}
   .skills{grid-template-columns:1fr}
   .contact{grid-template-columns:1fr;gap:28px}
@@ -125,6 +150,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   html{scroll-behavior:auto}
   .slab{animation:none}
   .bg i{animation:none}
+  .row{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -174,7 +200,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 
   <section id="about">
     <div class="wrap about">
-      <div class="photo"><img src="photo.png" alt="Portrait of Zameer Malek" width="1024" height="1024"></div>
+      <div class="pwrap"><div class="photo"><img src="photo.png" alt="Portrait of Zameer Malek" width="1024" height="1024"></div></div>
       <div>
         <h2>About</h2>
         <!-- EDIT: replace with your own words -->
@@ -187,24 +213,13 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <div class="rows">
-        <!-- EDIT: replace each row with a real project. Change the href to the repo or live link. -->
-        <a class="row" href="https://github.com/zameeer-dev">
-          <h3>Project name</h3>
-          <p>One sentence on what it does and who it is for.</p>
-          <span>Python, Linux</span>
-        </a>
-        <a class="row" href="https://github.com/zameeer-dev">
-          <h3>Project name</h3>
-          <p>One sentence on what it does and who it is for.</p>
-          <span>Azure</span>
-        </a>
-        <a class="row" href="https://github.com/zameeer-dev">
-          <h3>Project name</h3>
-          <p>One sentence on what it does and who it is for.</p>
-          <span>C</span>
-        </a>
+      <div class="stats" id="stats" hidden>
+        <div class="stat"><b id="s-repos">0</b><span>Public repositories</span></div>
+        <div class="stat"><b id="s-langs">0</b><span>Languages used</span></div>
+        <div class="stat"><b id="s-last">-</b><span>Last updated</span></div>
       </div>
+      <div class="rows" id="rows"><p class="status">Loading projects from GitHub…</p></div>
+      <p class="more"><a href="https://github.com/zameeer-dev?tab=repositories">See all repositories on GitHub</a></p>
     </div>
   </section>
 
@@ -225,7 +240,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="wrap">
       <h2>Contact</h2>
       <div class="contact">
-        <p>Email is the quickest way to reach me. I’m happy to talk about projects, cloud and Linux.</p>
+        <div><p>Email is the quickest way to reach me. I’m happy to talk about projects, cloud and Linux.</p><div class="btns" style="margin-top:22px"><button class="btn alt" id="copy" type="button">Copy email</button></div></div>
         <ul class="contact-list">
           <li><a href="mailto:zameer00.dev@gmail.com"><b>Email</b><span>zameer00.dev@gmail.com</span></a></li>
           <li><a href="https://wa.me/919974235403"><b>WhatsApp</b><span>Message me directly</span></a></li>
@@ -241,12 +256,47 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Zameer Malek</div>
+  <div class="wrap foot"><span>© 2026 Zameer Malek</span><a href="#top">Back to top</a></div>
 </footer>
 
 <script>
 (function(){var r=document.documentElement,t=false,x=0,y=0;
 addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!t){t=true;requestAnimationFrame(function(){r.style.setProperty('--mx',x+'px');r.style.setProperty('--my',y+'px');t=false;});}},{passive:true});})();
+</script>
+<script>
+(function(){
+var U='zameeer-dev',rows=document.getElementById('rows'),C={Python:'#3572A5',C:'#9aa0a6',JavaScript:'#f1e05a',HTML:'#e34c26',CSS:'#7a4fd6',Shell:'#89e051',Java:'#b07219','C++':'#f34b7d',TypeScript:'#3178c6'};
+function fail(){rows.innerHTML='';var p=document.createElement('p');p.className='status';var a=document.createElement('a');a.href='https://github.com/'+U+'?tab=repositories';a.textContent='See them on GitHub';p.append('Couldn’t load projects right now. ',a,'.');rows.append(p);}
+function ago(d){var n=Math.floor((Date.now()-new Date(d))/864e5);return n<1?'today':n<31?n+' days ago':new Date(d).toLocaleDateString('en',{month:'short',year:'numeric'});}
+function show(list){
+ var r=list.filter(function(x){return !x.fork&&x.name!=='portfolio'&&x.name!==U&&x.name.slice(-10)!=='.github.io';});
+ if(!r.length){fail();return;}
+ r.sort(function(a,b){return (b.stargazers_count-a.stargazers_count)||(new Date(b.pushed_at)-new Date(a.pushed_at));});
+ var L={};r.forEach(function(x){if(x.language)L[x.language]=1;});
+ document.getElementById('s-repos').textContent=r.length;
+ document.getElementById('s-langs').textContent=Object.keys(L).length;
+ var last=r.reduce(function(m,x){return x.pushed_at>m?x.pushed_at:m;},r[0].pushed_at);
+ var al=ago(last);document.getElementById('s-last').textContent=al.charAt(0).toUpperCase()+al.slice(1);
+ document.getElementById('stats').hidden=false;
+ rows.innerHTML='';
+ r.slice(0,6).forEach(function(x,i){
+  var a=document.createElement('a');a.className='row';a.href=x.html_url;a.style.setProperty('--n',i);
+  var h=document.createElement('h3');h.textContent=x.name.replace(/[-_]+/g,' ');
+  var p=document.createElement('p');p.textContent=x.description||'No description added yet.';
+  var m=document.createElement('div');m.className='meta';
+  var b=document.createElement('b');
+  if(x.language){var d=document.createElement('i');d.className='dot';d.style.background=C[x.language]||'#8a8fa0';b.append(d,x.language);}else{b.textContent='Repository';}
+  var sm=document.createElement('small');sm.textContent=(x.stargazers_count?'★ '+x.stargazers_count+'  ':'')+'Updated '+ago(x.pushed_at);
+  m.append(b,sm);a.append(h,p,m);rows.append(a);
+ });
+}
+var K='gh-repos',c=null;try{c=JSON.parse(sessionStorage.getItem(K)||'null');}catch(e){}
+if(c){show(c);}else{
+ fetch('https://api.github.com/users/'+U+'/repos?per_page=100&sort=pushed').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{sessionStorage.setItem(K,JSON.stringify(j));}catch(e){}show(j);}).catch(fail);
+}
+var cb=document.getElementById('copy');
+if(cb){cb.addEventListener('click',function(){if(!navigator.clipboard)return;navigator.clipboard.writeText('zameer00.dev@gmail.com').then(function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email';},1800);},function(){});});}
+})();
 </script>
 </body>
 </html>
