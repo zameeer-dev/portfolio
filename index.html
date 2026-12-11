@@ -266,11 +266,13 @@ addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!t){t=true
 <script>
 (function(){
 var U='zameeer-dev',rows=document.getElementById('rows'),C={Python:'#3572A5',C:'#9aa0a6',JavaScript:'#f1e05a',HTML:'#e34c26',CSS:'#7a4fd6',Shell:'#89e051',Java:'#b07219','C++':'#f34b7d',TypeScript:'#3178c6'};
-function fail(){rows.innerHTML='';var p=document.createElement('p');p.className='status';var a=document.createElement('a');a.href='https://github.com/'+U+'?tab=repositories';a.textContent='See them on GitHub';p.append('Couldn’t load projects right now. ',a,'.');rows.append(p);}
+function fail(m){rows.innerHTML='';var p=document.createElement('p');p.className='status';var a=document.createElement('a');a.href='https://github.com/'+U+'?tab=repositories';a.textContent='See them on GitHub';p.append((m||'Couldn’t load projects right now.')+' ',a,'.');rows.append(p);}
 function ago(d){var n=Math.floor((Date.now()-new Date(d))/864e5);return n<1?'today':n<31?n+' days ago':new Date(d).toLocaleDateString('en',{month:'short',year:'numeric'});}
 function show(list){
- var r=list.filter(function(x){return !x.fork&&x.name!=='portfolio'&&x.name!==U&&x.name.slice(-10)!=='.github.io';});
- if(!r.length){fail();return;}
+ var ok=function(x){return x.name!=='portfolio'&&x.name!==U&&x.name.slice(-10)!=='.github.io';};
+ var r=list.filter(function(x){return ok(x)&&!x.fork;});
+ if(!r.length)r=list.filter(ok);
+ if(!r.length){fail(list.length?'Only profile and site repos were found.':'No public repositories found on '+U+' yet (private repos can’t be shown).');return;}
  r.sort(function(a,b){return (b.stargazers_count-a.stargazers_count)||(new Date(b.pushed_at)-new Date(a.pushed_at));});
  var L={};r.forEach(function(x){if(x.language)L[x.language]=1;});
  document.getElementById('s-repos').textContent=r.length;
@@ -290,9 +292,9 @@ function show(list){
   m.append(b,sm);a.append(h,p,m);rows.append(a);
  });
 }
-var K='gh-repos',c=null;try{c=JSON.parse(sessionStorage.getItem(K)||'null');}catch(e){}
+var K='gh-repos2',c=null;try{c=JSON.parse(sessionStorage.getItem(K)||'null');}catch(e){}
 if(c){show(c);}else{
- fetch('https://api.github.com/users/'+U+'/repos?per_page=100&sort=pushed').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){try{sessionStorage.setItem(K,JSON.stringify(j));}catch(e){}show(j);}).catch(fail);
+ fetch('https://api.github.com/users/'+U+'/repos?per_page=100&sort=pushed').then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){if(j.length){try{sessionStorage.setItem(K,JSON.stringify(j));}catch(e){}}show(j);}).catch(function(e){fail(e===404?'GitHub couldn’t find the user '+U+'.':e===403?'GitHub’s request limit was reached, try again in a few minutes.':null);});
 }
 var cb=document.getElementById('copy');
 if(cb){cb.addEventListener('click',function(){if(!navigator.clipboard)return;navigator.clipboard.writeText('zameer00.dev@gmail.com').then(function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email';},1800);},function(){});});}
